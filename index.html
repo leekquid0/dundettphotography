@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dundett Photography</title>
+    <link rel="icon" type="image/png" href="media/logo.png">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandRed: '#f05a5a',
+                        brandBeige: '#eae5d4',
+                        brandDark: '#1a1a1a',
+                    },
+                    fontFamily: {
+                        sans: ['"The Seasons"', 'serif'],
+                        serif: ['"The Seasons"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        @font-face {
+            font-family: 'The Seasons';
+            src: url('media/font/woff2/The Seasons Light.woff2') format('woff2');
+            font-weight: 300;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'The Seasons';
+            src: url('media/font/woff2/The Seasons Light Italic.woff2') format('woff2');
+            font-weight: 300;
+            font-style: italic;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'The Seasons';
+            src: url('media/font/woff2/The Seasons Regular.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'The Seasons';
+            src: url('media/font/woff2/The Seasons Italic.woff2') format('woff2');
+            font-weight: 400;
+            font-style: italic;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'The Seasons';
+            src: url('media/font/woff2/The Seasons Bold.woff2') format('woff2');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'The Seasons';
+            src: url('media/font/woff2/The Seasons Bold Italic.woff2') format('woff2');
+            font-weight: 700;
+            font-style: italic;
+            font-display: swap;
+        }
+
+        body { font-family: "The Seasons", serif; }
+
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('media/hero.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .table-first-col, .table-header { background-color: #f05a5a; color: #1a1a1a; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #eae5d4; }
+        ::-webkit-scrollbar-thumb { background: #f05a5a; border-radius: 4px; }
+
+        #map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 0.5rem;
+            filter: grayscale(20%) contrast(110%);
+        }
+
+        .showcase-swiper { padding: 2rem 0 4rem 0; }
+        .showcase-card {
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.3);
+        }
+        .showcase-swiper .swiper-slide {
+            transition: transform 0.4s ease, opacity 0.4s ease;
+            opacity: 0.6;
+            transform: scale(0.9);
+        }
+        .showcase-swiper .swiper-slide-active {
+            opacity: 1;
+            transform: scale(1.05);
+            z-index: 10;
+        }
+        .showcase-swiper .swiper-slide-active .showcase-card {
+            box-shadow: 0 20px 40px -5px rgba(240, 90, 90, 0.4);
+            border-color: #f05a5a;
+        }
+        .swiper-pagination-bullet-active { background-color: #f05a5a !important; }
+
+        .hero-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .letter-reveal span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: revealUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+        @keyframes revealUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in-slow {
+            opacity: 0;
+            animation: fadeIn 2s ease-in 1s forwards;
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .table-reveal {
+            transition: transform 0.6s ease, box-shadow 0.6s ease;
+        }
+        .table-reveal:hover {
+            transform: scale(1.01);
+            box-shadow: 0 30px 60px -10px rgba(240, 90, 90, 0.3);
+        }
+
+        .caret::after {
+            content: '|';
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        .logo-spin {
+            animation: spinOnce 0.8s ease-in-out;
+        }
+        @keyframes spinOnce {
+            from { transform: rotate(0deg) scale(1.2); }
+            to { transform: rotate(360deg) scale(1); }
+        }
+
+        .konami-glow {
+            animation: glow 1s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            from { box-shadow: 0 0 10px #f05a5a; }
+            to { box-shadow: 0 0 30px #f05a5a, 0 0 60px #f05a5a; }
+        }
+    </style>
+</head>
+<body class="bg-brandBeige text-brandDark font-sans antialiased overflow-x-hidden">
+
+    <header class="bg-brandRed sticky top-0 z-50 shadow-md">
+        <div class="container mx-auto px-4 py-3 flex flex-col lg:flex-row justify-between items-center">
+            <a href="#home" class="flex items-center gap-4 mb-4 lg:mb-0 group">
+                <div id="logo" class="w-16 h-16 rounded-xl overflow-hidden flex items-center justify-center group-hover:scale-105 transition-transform relative shadow-lg cursor-pointer bg-brandBeige">
+                    <img src="media/logo.png" alt="Dundett Logo" class="w-full h-full object-contain p-1" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <i class="fa-solid fa-camera-retro text-3xl text-black" style="display: none;"></i>
+                </div>
+                <div class="text-center lg:text-left">
+                    <h1 class="text-3xl md:text-4xl font-normal tracking-wide text-black leading-none">DUNDETT<br><span class="text-2xl md:text-3xl">PHOTOGRAPHY</span></h1>
+                    <p class="italic text-lg text-black/80 mt-1">Dunnet, Scotland</p>
+                </div>
+            </a>
+
+            <nav class="hidden lg:flex gap-6 xl:gap-8 italic text-xl xl:text-2xl text-black">
+                <a href="#home" class="hover:text-white transition-colors whitespace-nowrap">Home Page</a>
+                <a href="#about" class="hover:text-white transition-colors whitespace-nowrap">About Us</a>
+                <a href="#mission" class="hover:text-white transition-colors whitespace-nowrap">Our Mission</a>
+                <a href="#find-us" class="hover:text-white transition-colors whitespace-nowrap">Find Us</a>
+                <a href="#contact" class="hover:text-white transition-colors whitespace-nowrap">Contact Us</a>
+                <a href="#rates" class="hover:text-white transition-colors whitespace-nowrap">Rates</a>
+            </nav>
+
+            <button id="mobile-menu-btn" class="lg:hidden text-black text-3xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden lg:hidden bg-brandRed border-t border-black/20 pb-4">
+            <nav class="flex flex-col items-center space-y-4 pt-4 italic text-xl text-black">
+                <a href="#home" class="hover:text-white transition-colors">Home Page</a>
+                <a href="#about" class="hover:text-white transition-colors">About Us</a>
+                <a href="#mission" class="hover:text-white transition-colors">Our Mission</a>
+                <a href="#find-us" class="hover:text-white transition-colors">Find Us</a>
+                <a href="#contact" class="hover:text-white transition-colors">Contact Us</a>
+                <a href="#rates" class="hover:text-white transition-colors">Rates</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero-bg relative h-[70vh] flex flex-col justify-center items-center text-center px-4">
+        <div class="hero-float">
+            <h2 class="text-5xl md:text-7xl text-white mb-4 drop-shadow-lg italic letter-reveal" id="hero-heading">About Us</h2>
+            <p class="fade-in-slow text-brandRed text-xl md:text-2xl font-bold tracking-widest mb-8">Get Your Photography Dun Affordable</p>
+            <div class="fade-in-slow w-24 h-1 bg-brandRed mx-auto mb-8"></div>
+            <p class="text-white text-xl md:text-2xl max-w-4xl mx-auto leading-relaxed drop-shadow-md">
+                We are an event photography group in Dunnet, Scotland. We do weddings, birthday parties, and many more. We capture the beautiful moments in your life.
+            </p>
+        </div>
+        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 text-white text-3xl animate-bounce">
+            <i class="fa-solid fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <section id="gallery" class="py-20 bg-brandBeige overflow-hidden">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl md:text-6xl text-brandDark text-center mb-12 italic" data-aos="fade-up">Our Showcase</h2>
+
+            <div class="swiper showcase-swiper" data-aos="fade-up" data-aos-delay="200">
+                <div class="swiper-wrapper items-center pb-8">
+                    <div class="swiper-slide">
+                        <div class="showcase-card bg-white p-2 rounded-xl border-2 border-transparent">
+                            <img src="/media/1.jpg" alt="mr chae" class="w-full h-[300px] md:h-[400px] object-cover rounded-lg">
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="showcase-card bg-white p-2 rounded-xl border-2 border-transparent">
+                            <img src="/media/3.jpg" alt="image" class="w-full h-[300px] md:h-[400px] object-cover rounded-lg">
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="showcase-card bg-white p-2 rounded-xl border-2 border-transparent">
+                            <img src="/media/2.jpg" alt="image" class="w-full h-[300px] md:h-[400px] object-cover rounded-lg">
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="showcase-card bg-white p-2 rounded-xl border-2 border-transparent">
+                            <img src="/media/bromance.jpg" alt="image" class="w-full h-[300px] md:h-[400px] object-cover rounded-lg">
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="showcase-card bg-white p-2 rounded-xl border-2 border-transparent">
+                            <img src="/media/eagle.jpg" alt="image" class="w-full h-[300px] md:h-[400px] object-cover rounded-lg">
+                        </div>
+                    </div>
+                     <div class="swiper-slide">
+                        <div class="showcase-card bg-white p-2 rounded-xl border-2 border-transparent">
+                            <img src="/media/rapper.jpg" alt="image" class="w-full h-[300px] md:h-[400px] object-cover rounded-lg">
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination relative mt-4"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="mission" class="py-24 bg-brandBeige text-center px-4 relative">
+        <div class="max-w-4xl mx-auto" data-aos="fade-up">
+            <h2 class="text-5xl md:text-6xl text-brandRed mb-8 italic">Our Mission</h2>
+            <p class="text-xl md:text-3xl leading-relaxed text-brandDark">
+                We want to deliver a high quality experience, that is affordable and memorable for all of our clients. We attempt to capture the emotion and joy of every moment, ensuring your memories last a lifetime.
+            </p>
+        </div>
+    </section>
+
+    <section id="find-us" class="py-16 bg-brandBeige px-4">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-5xl md:text-6xl text-brandDark text-center mb-12 italic" data-aos="fade-up">Find Us</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+                <div data-aos="fade-right" class="shadow-xl rounded-lg overflow-hidden h-[400px]" id="map-container">
+                    <iframe width="100%" height="100%" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" src="https://www.openstreetmap.org/export/embed.html?bbox=-3.3916%2C58.6135%2C-3.3516%2C58.6335&amp;layer=mapnik&amp;marker=58.6235%2C-3.3716" style="border: 1px solid black"></iframe>
+                </div>
+
+                <div data-aos="fade-left" class="bg-white p-8 rounded-lg shadow-xl border border-gray-200 flex flex-col justify-center">
+                    <h3 class="text-3xl text-brandDark mb-6 border-b pb-4 border-brandRed italic">Opening Hours</h3>
+                    <ul class="space-y-4 text-xl">
+                        <li class="flex justify-between items-center">
+                            <span class="font-bold">Monday - Friday</span>
+                            <span class="text-gray-600">idk</span>
+                        </li>
+                        <li class="flex justify-between items-center">
+                            <span class="font-bold">Saturday</span>
+                            <span class="text-gray-600">idk</span>
+                        </li>
+                        <li class="flex justify-between items-center">
+                            <span class="font-bold">Sunday</span>
+                            <span class="text-brandRed font-bold italic">who works on sundays</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 bg-brandBeige text-center px-4">
+        <div class="max-w-3xl mx-auto" data-aos="zoom-in">
+            <h2 class="text-5xl md:text-6xl text-brandDark mb-12 italic">Contact Us</h2>
+
+            <div class="space-y-8 text-2xl md:text-3xl flex flex-col items-center">
+                <a href="tel:+542147483647" class="flex items-center gap-6 hover:text-brandRed transition-colors group">
+                    <i class="fa-solid fa-phone text-3xl group-hover:scale-110 transition-transform"></i>
+                    <span>+54 214 748 3647</span>
+                </a>
+                <a href="mailto:dundettdphoto@dpdns.org" class="flex items-center gap-6 hover:text-brandRed transition-colors group">
+                    <i class="fa-regular fa-envelope text-3xl group-hover:scale-110 transition-transform"></i>
+                    <span>dundettdphoto@dpdns.org</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="rates" class="py-20 bg-brandBeige px-4 pb-32">
+        <div class="max-w-4xl mx-auto" data-aos="fade-up">
+            <h2 class="text-5xl md:text-6xl text-brandDark text-center mb-12 italic">Rates</h2>
+
+            <div class="overflow-x-auto shadow-2xl rounded-lg table-reveal">
+                <table class="w-full text-center border-collapse bg-white">
+                    <thead>
+                        <tr class="table-header text-lg md:text-2xl font-bold border-b border-gray-300">
+                            <th class="p-4 md:p-6 border-r border-gray-300 w-1/3"></th>
+                            <th class="p-4 md:p-6 border-r border-gray-300 w-1/3 italic">Lite Package<br><span class="text-base font-normal">($100 / hour)</span></th>
+                            <th class="p-4 md:p-6 w-1/3 italic">Standard Package<br><span class="text-base font-normal">($250 / hour)</span></th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-lg md:text-xl">
+                        <tr class="border-b border-gray-300">
+                            <td class="table-first-col p-4 md:p-6 font-semibold border-r border-gray-300 text-left">Copyright release of all photos</td>
+                            <td class="p-4 md:p-6 border-r border-gray-300"><i class="fa-solid fa-check text-2xl"></i></td>
+                            <td class="p-4 md:p-6"><i class="fa-solid fa-check text-2xl"></i></td>
+                        </tr>
+                        <tr class="border-b border-gray-300">
+                            <td class="table-first-col p-4 md:p-6 font-semibold border-r border-gray-300 text-left">Sharing via Google Drive</td>
+                            <td class="p-4 md:p-6 border-r border-gray-300"><i class="fa-solid fa-check text-2xl"></i></td>
+                            <td class="p-4 md:p-6"><i class="fa-solid fa-check text-2xl"></i></td>
+                        </tr>
+                        <tr class="border-b border-gray-300">
+                            <td class="table-first-col p-4 md:p-6 font-semibold border-r border-gray-300 text-left">Unlimited photos colour corrected</td>
+                            <td class="p-4 md:p-6 border-r border-gray-300"><i class="fa-solid fa-check text-2xl"></i></td>
+                            <td class="p-4 md:p-6"><i class="fa-solid fa-check text-2xl"></i></td>
+                        </tr>
+                        <tr class="border-b border-gray-300">
+                            <td class="table-first-col p-4 md:p-6 font-semibold border-r border-gray-300 text-left">Photoshop edited</td>
+                            <td class="p-4 md:p-6 border-r border-gray-300 text-gray-400"><i class="fa-solid fa-xmark text-3xl"></i></td>
+                            <td class="p-4 md:p-6"><i class="fa-solid fa-check text-2xl"></i></td>
+                        </tr>
+                         <tr class="border-b border-gray-300">
+                            <td class="table-first-col p-4 md:p-6 font-semibold border-r border-gray-300 text-left">Full high resolution downloads</td>
+                            <td class="p-4 md:p-6 border-r border-gray-300 text-gray-400"><i class="fa-solid fa-xmark text-3xl"></i></td>
+                            <td class="p-4 md:p-6"><i class="fa-solid fa-check text-2xl"></i></td>
+                        </tr>
+                                                <tr class="border-b border-gray-300">
+                            <td class="table-first-col p-4 md:p-6 font-semibold border-r border-gray-300 text-left">5 bonus photos optimized for social sharing</td>
+                            <td class="p-4 md:p-6 border-r border-gray-300 text-gray-400"><i class="fa-solid fa-xmark text-3xl"></i></td>
+                            <td class="p-4 md:p-6"><i class="fa-solid fa-check text-2xl"></i></td>
+                        </tr>
+                        <tr>
+                            <td class="table-first-col p-4 md:p-6 font-semibold border-r border-gray-300 text-left">Photo prints</td>
+                            <td class="p-4 md:p-6 border-r border-gray-300 text-3xl font-bold">20</td>
+                            <td class="p-4 md:p-6 text-3xl font-bold">50</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-brandRed py-8 text-center text-black">
+        <p class="italic text-lg">&copy; 2026 Dundett Photography. All rights reserved.</p>
+    </footer>
+
+    <div id="easter-egg" class="fixed inset-0 bg-black/80 z-[100] hidden items-center justify-center flex-col text-center px-4">
+        <i class="fa-solid fa-camera-retro text-brandRed text-8xl mb-8 animate-bounce"></i>
+        <h3 class="text-white text-5xl italic mb-4">Snap! You found it.</h3>
+        <p class="text-white/70 text-xl max-w-lg">Dundett Photography: capturing the moments between the moments since 2026.</p>
+        <button id="close-egg" class="mt-10 bg-brandRed text-black font-bold py-3 px-8 rounded-full hover:bg-white transition-colors">Back to the real world</button>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        AOS.init({ once: true, offset: 100 });
+
+        const swiper = new Swiper(".showcase-swiper", {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            loop: true,
+            centeredSlides: true,
+            autoplay: { delay: 3500, disableOnInteraction: false },
+            pagination: { el: ".swiper-pagination", clickable: true },
+            breakpoints: {
+                768: { slidesPerView: 2, spaceBetween: 40 },
+                1024: { slidesPerView: 3, spaceBetween: 50 },
+            },
+        });
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        const heroHeading = document.getElementById('hero-heading');
+        const headingText = heroHeading.textContent;
+        heroHeading.textContent = '';
+        headingText.split('').forEach((char, i) => {
+            const span = document.createElement('span');
+            span.textContent = char === ' ' ? '\u00A0' : char;
+            span.style.animationDelay = `${i * 0.08}s`;
+            heroHeading.appendChild(span);
+        });
+
+        let logoClicks = 0;
+        const logo = document.getElementById('logo');
+        const easterEgg = document.getElementById('easter-egg');
+        const closeEgg = document.getElementById('close-egg');
+
+        function showEgg() {
+            easterEgg.classList.remove('hidden');
+            easterEgg.classList.add('flex');
+            if (window.confetti) confetti();
+        }
+
+        logo.addEventListener('click', () => {
+            logoClicks++;
+            logo.classList.remove('logo-spin');
+            void logo.offsetWidth;
+            logo.classList.add('logo-spin');
+            if (logoClicks === 3) {
+                showEgg();
+                logoClicks = 0;
+            }
+        });
+
+        closeEgg.addEventListener('click', () => {
+            easterEgg.classList.add('hidden');
+            easterEgg.classList.remove('flex');
+        });
+
+        const konami = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+        let konamiIndex = 0;
+        document.addEventListener('keydown', (e) => {
+            if (e.key === konami[konamiIndex] || e.key.toLowerCase() === konami[konamiIndex]) {
+                konamiIndex++;
+                if (konamiIndex === konami.length) {
+                    document.body.classList.add('konami-glow');
+                    document.querySelector('header').classList.add('konami-glow');
+                    showEgg();
+                    konamiIndex = 0;
+                }
+            } else {
+                konamiIndex = 0;
+            }
+        });
+
+        console.log('%c📸 Dundett Photography', 'font-size: 24px; font-weight: bold; color: #f05a5a; font-family: serif;');
+        console.log('%cYou found the secret console! Type "dundett()" to say hi.', 'font-size: 14px; color: #1a1a1a;');
+        window.dundett = () => console.log('%c👋 Hello from Dunnet, Scotland!', 'font-size: 18px; color: #f05a5a; font-weight: bold;');
+    </script>
+</body>
+</html>
